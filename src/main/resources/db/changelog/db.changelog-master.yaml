@@ -1,7 +1,0 @@
-databaseChangeLog:
-  - include:
-      file: /changes/001-init-schema.yaml
-      relativeToChangelogFile: true
-  - include:
-      file: /changes/003-quartz-and-reports.yaml
-      relativeToChangelogFile: true

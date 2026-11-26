@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: /changes/002-reports.yaml
+      relativeToChangelogFile: true

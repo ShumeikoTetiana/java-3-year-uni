@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: report-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gallery
+    username: postgres
+    password: 12345
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/db.changelog-master.yaml
+    # власні таблиці історії, щоб не змішуватись з changelog сервісу галереї
+    database-change-log-table: reports_databasechangelog
+    database-change-log-lock-table: reports_databasechangeloglock
+  quartz:
+    job-store-type: jdbc
+    scheduler-name: report-scheduler
+    overwrite-existing-jobs: true
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
