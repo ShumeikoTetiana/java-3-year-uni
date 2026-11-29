@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 @RequestMapping("/api/photos")
 @RequiredArgsConstructor
 public class ProcessingController {
-
     private final PhotoProcessingService processingService;
 
     @PostMapping("/{id}/process")

@@ -13,7 +13,6 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
     @ExceptionHandler(NotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public Map<String, String> notFound(NotFoundException e) {
@@ -47,7 +46,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> invalid(MethodArgumentNotValidException e) {
-        // getAllErrors(): містить і помилки полів, і помилки рівня всього об'єкта
         String details = e.getBindingResult().getAllErrors().stream()
                 .map(err -> err instanceof FieldError f
                         ? f.getField() + " " + f.getDefaultMessage()

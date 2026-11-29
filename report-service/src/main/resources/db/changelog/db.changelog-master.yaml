@@ -2,3 +2,6 @@ databaseChangeLog:
   - include:
       file: /changes/002-reports.yaml
       relativeToChangelogFile: true
+  - include:
+      file: /changes/003-activity.yaml
+      relativeToChangelogFile: true

@@ -29,7 +29,6 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 class QuartzTest {
-
     private final QuartzConfig config = new QuartzConfig();
     private final JobDetail statsDetail = config.statsReportJobDetail();
     private final JobDetail cleanupDetail = config.reportCleanupJobDetail();
@@ -42,7 +41,6 @@ class QuartzTest {
                 false, new Date(), new Date(), null, null);
         return new JobExecutionContextImpl(null, bundle, null);
     }
-
 
     @Test
     void triggersPointToJobsByJobKeyAndHaveNameAndGroup() {
@@ -66,8 +64,8 @@ class QuartzTest {
 
     @Test
     void triggerDataOverridesJobDefaults() {
-        assertEquals("DAILY", context(statsDetail, daily).getMergedJobDataMap().getString("reportType")); // default
-        assertEquals("DEMO", context(statsDetail, demo).getMergedJobDataMap().getString("reportType"));   // override
+        assertEquals("DAILY", context(statsDetail, daily).getMergedJobDataMap().getString("reportType"));
+        assertEquals("DEMO", context(statsDetail, demo).getMergedJobDataMap().getString("reportType"));
         Trigger withRetention = org.quartz.TriggerBuilder.newTrigger().forJob(QuartzConfig.CLEANUP_JOB)
                 .usingJobData("other", "x").build();
         assertEquals(30, context(cleanupDetail, withRetention).getMergedJobDataMap().getInt("retentionDays"));
@@ -92,7 +90,6 @@ class QuartzTest {
         assertTrue(ReportCleanupJob.class.isAnnotationPresent(DisallowConcurrentExecution.class));
     }
 
-
     @Test
     void jobReadsParamsAndMakesSingleServiceCall() throws Exception {
         ReportService service = mock(ReportService.class);
@@ -112,7 +109,6 @@ class QuartzTest {
         verifyNoInteractions(service);
     }
 
-
     @Test
     void failureIsRecordedWithoutImmediateRefire() {
         ReportService service = mock(ReportService.class);
@@ -121,7 +117,7 @@ class QuartzTest {
                 () -> new StatsReportJob(service).execute(context(statsDetail, daily)));
         assertFalse(e.refireImmediately(), "no endless retry loop - wait for next scheduled run");
         assertInstanceOf(IllegalStateException.class, e.getCause());
-        verify(service, times(1)).generate(any(), anyString()); // рівно одна спроба
+        verify(service, times(1)).generate(any(), anyString());
     }
 
     @Test

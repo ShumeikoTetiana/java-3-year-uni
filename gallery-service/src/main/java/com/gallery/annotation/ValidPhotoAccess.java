@@ -10,15 +10,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- *  Bean Validation constraint (рівень класу).
- */
 @Documented
 @Constraint(validatedBy = PhotoAccessValidator.class)
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ValidPhotoAccess {
-
     String message() default "Photo access settings are invalid";
 
     Class<?>[] groups() default {};

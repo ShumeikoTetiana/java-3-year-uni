@@ -16,7 +16,6 @@ import java.util.List;
 @RequestMapping("/api/albums")
 @RequiredArgsConstructor
 public class AlbumController {
-
     private final AlbumService albumService;
 
     @PostCreated

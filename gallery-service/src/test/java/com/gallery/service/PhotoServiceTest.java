@@ -1,5 +1,6 @@
 package com.gallery.service;
 
+import com.gallery.common.dto.GalleryEvent;
 import com.gallery.dto.PhotoRequest;
 import com.gallery.dto.PhotoResponse;
 import com.gallery.exception.NotFoundException;
@@ -27,7 +28,6 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class PhotoServiceTest {
-
     @Mock
     private PhotoRepository photoRepository;
     @Mock
@@ -38,6 +38,8 @@ class PhotoServiceTest {
     private PhotoMapper photoMapper;
     @Mock
     private NotificationService notificationService;
+    @Mock
+    private org.springframework.context.ApplicationEventPublisher events;
     @InjectMocks
     private PhotoService photoService;
 
@@ -74,6 +76,8 @@ class PhotoServiceTest {
         assertNull(captor.getValue().getAlbum());
         assertTrue(captor.getValue().getTags().isEmpty());
         verifyNoInteractions(albumService, tagRepository);
+        verify(events).publishEvent(org.mockito.ArgumentMatchers.argThat((GalleryEvent e) ->
+                e.type().equals(GalleryEvent.PHOTO_CREATED) && e.owner().equals("alice")));
     }
 
     @Test
@@ -194,6 +198,8 @@ class PhotoServiceTest {
         photoService.delete(1L, "alice");
 
         verify(photoRepository).delete(p);
+        verify(events).publishEvent(org.mockito.ArgumentMatchers.argThat((GalleryEvent e) ->
+                e.type().equals(GalleryEvent.PHOTO_DELETED)));
     }
 
     @Test
@@ -202,6 +208,7 @@ class PhotoServiceTest {
 
         assertThrows(NotFoundException.class, () -> photoService.delete(3L, "alice"));
         verify(photoRepository, never()).delete(any());
+        verifyNoInteractions(events);
     }
 
     @Test

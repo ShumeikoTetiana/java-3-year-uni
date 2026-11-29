@@ -125,3 +125,10 @@ Postman: імпортувати колекцію, у змінних колекц
 Кожен сервіс має свій main, `application.yml`, тести, `Dockerfile` і `spring-boot-maven-plugin` у власному pom. Сервіси не залежать один від одного (лише від `common`).
 Збірка: `mvn verify` з кореня. Запуск: `mvn -pl gallery-service spring-boot:run`, `mvn -pl report-service spring-boot:run`.
 Docker (з кореня): `docker build -f gallery-service/Dockerfile -t gallery-service .`
+
+## ЛР8 — Message brokers (RabbitMQ)
+- Брокер: RabbitMQ у `docker-compose.yml` (`docker compose up -d rabbitmq`, UI: http://localhost:15672, guest/guest).
+- `gallery-service` (producer) публікує `GalleryEvent` (DTO у `common`) після commit: `photo.created`, `photo.deleted`, `album.created` (`EventPublisher`, `@TransactionalEventListener(AFTER_COMMIT)`).
+- `report-service` (consumer) читає чергу `report.gallery-events`, зберігає подію в `activity_events` (ідемпотентно за `eventId`), список: `GET http://localhost:8081/api/activity`.
+- Адреса брокера: `RABBITMQ_HOST` (за замовчуванням `localhost`, у compose — `rabbitmq`).
+- Черга durable і оголошена в обох сервісах, тому події не губляться, поки consumer зупинений.

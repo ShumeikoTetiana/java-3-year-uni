@@ -27,7 +27,6 @@
         <maven.compiler.target>21</maven.compiler.target>
     </properties>
 
-    <!-- Версії спільних артефактів -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -38,7 +37,6 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- Залежність для ВСІХ модулів оголошена тільки тут -->
     <dependencies>
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -9,13 +9,11 @@ import org.aspectj.lang.annotation.Aspect;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-
 @Aspect
 @Component
 @Order(1)
 @RequiredArgsConstructor
 public class AuditAspect {
-
     private final AuditLog auditLog;
 
     @AfterReturning("@annotation(auditTrail)")

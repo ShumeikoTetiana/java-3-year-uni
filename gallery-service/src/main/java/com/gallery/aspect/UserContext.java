@@ -5,7 +5,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 final class UserContext {
-
     static final String ANONYMOUS = "anonymous";
 
     private UserContext() {

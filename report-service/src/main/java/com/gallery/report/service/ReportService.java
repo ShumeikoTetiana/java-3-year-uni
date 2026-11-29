@@ -14,9 +14,8 @@ import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 public class ReportService {
-
     private final DailyReportRepository reportRepository;
-    private final JdbcTemplate jdbc; // сервіс лише ЧИТАЄ кількість рядків; сутностей галереї тут немає
+    private final JdbcTemplate jdbc;
 
     @Transactional
     public boolean generate(LocalDate date, String type) {
@@ -36,7 +35,7 @@ public class ReportService {
         return true;
     }
 
-    private long count(String table) { // table — лише константа з коду, не ввід користувача
+    private long count(String table) {
         Long n = jdbc.queryForObject("select count(*) from " + table, Long.class);
         return n == null ? 0 : n;
     }

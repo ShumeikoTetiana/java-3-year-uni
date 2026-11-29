@@ -1,5 +1,4 @@
 databaseChangeLog:
-  # preConditions: якщо таблиці вже є (створені в ЛР6), changeSet просто позначається виконаним
   - changeSet:
       id: report-001-quartz-schema
       author: gallery

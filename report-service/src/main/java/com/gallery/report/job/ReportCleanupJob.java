@@ -10,11 +10,9 @@ import org.quartz.JobExecutionException;
 
 import java.time.LocalDate;
 
-/** ЛР6: нічне очищення старих звітів. */
 @DisallowConcurrentExecution
 @RequiredArgsConstructor
 public class ReportCleanupJob implements Job {
-
     public static final String RETENTION_DAYS = "retentionDays";
 
     private final ReportService reportService;
@@ -28,7 +26,7 @@ public class ReportCleanupJob implements Job {
         try {
             reportService.deleteOlderThan(data.getInt(RETENTION_DAYS), LocalDate.now());
         } catch (RuntimeException e) {
-            throw new JobExecutionException(e, false); // фіксуємо помилку, чекаємо наступного запуску
+            throw new JobExecutionException(e, false);
         }
     }
 }

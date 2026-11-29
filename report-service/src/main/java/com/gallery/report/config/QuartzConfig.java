@@ -15,10 +15,8 @@ import org.springframework.context.annotation.Configuration;
 
 import java.util.TimeZone;
 
-
 @Configuration
 public class QuartzConfig {
-
     public static final String GROUP = "gallery";
     public static final String TIME_ZONE = "Europe/Kyiv";
     public static final JobKey STATS_JOB = JobKey.jobKey("statsReport", GROUP);
@@ -28,7 +26,7 @@ public class QuartzConfig {
     public JobDetail statsReportJobDetail() {
         return JobBuilder.newJob(StatsReportJob.class)
                 .withIdentity(STATS_JOB)
-                .usingJobData(StatsReportJob.REPORT_TYPE, "DAILY") // значення за замовчуванням
+                .usingJobData(StatsReportJob.REPORT_TYPE, "DAILY")
                 .storeDurably()
                 .build();
     }
@@ -42,7 +40,6 @@ public class QuartzConfig {
                 .build();
     }
 
-    /** Щодня о 23:00 за Києвом; параметри беруться з JobDetail (reportType=DAILY). */
     @Bean
     public Trigger statsDailyTrigger() {
         return TriggerBuilder.newTrigger()
@@ -50,11 +47,10 @@ public class QuartzConfig {
                 .forJob(STATS_JOB)
                 .withSchedule(CronScheduleBuilder.cronSchedule("0 0 23 * * ?")
                         .inTimeZone(TimeZone.getTimeZone(TIME_ZONE))
-                        .withMisfireHandlingInstructionFireAndProceed()) // пропущений запуск виконати один раз
+                        .withMisfireHandlingInstructionFireAndProceed())
                 .build();
     }
 
-    /** Демо-тригер щохвилини; перевизначає reportType=DEMO. */
     @Bean
     public Trigger statsDemoTrigger() {
         return TriggerBuilder.newTrigger()
@@ -64,11 +60,10 @@ public class QuartzConfig {
                 .withSchedule(SimpleScheduleBuilder.simpleSchedule()
                         .withIntervalInMinutes(1)
                         .repeatForever()
-                        .withMisfireHandlingInstructionNextWithExistingCount()) // пропущене ігнорувати
+                        .withMisfireHandlingInstructionNextWithExistingCount())
                 .build();
     }
 
-    /** Щоночі о 03:00 за Києвом (cron можна змінити в application.yml); retentionDays=30 з JobDetail. */
     @Bean
     public Trigger reportCleanupTrigger(@Value("${gallery.quartz.cleanup-cron:0 0 3 * * ?}") String cron) {
         return TriggerBuilder.newTrigger()

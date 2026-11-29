@@ -22,7 +22,6 @@ import java.util.*;
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    ClientRegistrationRepository clientRegistrations) throws Exception {
@@ -73,7 +72,6 @@ public class SecurityConfig {
         }
         return result;
     }
-
 
     @Bean
     public SpringLiquibase liquibase(DataSource dataSource) {

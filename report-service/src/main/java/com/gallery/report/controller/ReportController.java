@@ -13,7 +13,6 @@ import java.util.List;
 @RequestMapping("/api/reports")
 @RequiredArgsConstructor
 public class ReportController {
-
     private final DailyReportRepository repository;
 
     @GetMapping

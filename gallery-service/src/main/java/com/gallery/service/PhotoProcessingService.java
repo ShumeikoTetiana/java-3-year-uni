@@ -10,12 +10,11 @@ import java.util.concurrent.TimeUnit;
 @Service
 @RequiredArgsConstructor
 public class PhotoProcessingService {
-
     private final PhotoService photoService;
     private final MediaService mediaService;
 
     public ProcessingReport process(Long photoId, String owner) {
-        photoService.getById(photoId, owner); // 404, якщо фото чуже або не існує
+        photoService.getById(photoId, owner);
 
         long start = System.currentTimeMillis();
         CompletableFuture<String> thumbnail = mediaService.generateThumbnail(photoId)

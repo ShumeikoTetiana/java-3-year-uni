@@ -1,5 +1,6 @@
 package com.gallery.service;
 
+import com.gallery.common.dto.GalleryEvent;
 import com.gallery.dto.AlbumRequest;
 import com.gallery.dto.AlbumResponse;
 import com.gallery.exception.NotFoundException;
@@ -22,11 +23,12 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AlbumServiceTest {
-
     @Mock
     private AlbumRepository albumRepository;
     @Mock
     private AlbumMapper albumMapper;
+    @Mock
+    private org.springframework.context.ApplicationEventPublisher events;
     @InjectMocks
     private AlbumService albumService;
 
@@ -57,6 +59,8 @@ class AlbumServiceTest {
         ArgumentCaptor<Album> captor = ArgumentCaptor.forClass(Album.class);
         verify(albumRepository).save(captor.capture());
         assertEquals("alice", captor.getValue().getOwner());
+        verify(events).publishEvent(org.mockito.ArgumentMatchers.argThat((GalleryEvent e) ->
+                e.type().equals(GalleryEvent.ALBUM_CREATED) && e.subject().equals("Trip")));
     }
 
     @Test

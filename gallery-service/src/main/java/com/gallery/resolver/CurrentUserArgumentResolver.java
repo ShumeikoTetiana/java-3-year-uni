@@ -13,7 +13,6 @@ import java.security.Principal;
 
 @Component
 public class CurrentUserArgumentResolver implements HandlerMethodArgumentResolver {
-
     @Override
     public boolean supportsParameter(MethodParameter parameter) {
         return parameter.hasParameterAnnotation(CurrentUser.class)

@@ -16,7 +16,6 @@ import java.util.List;
 @RequestMapping("/api/photos")
 @RequiredArgsConstructor
 public class PhotoController {
-
     private final PhotoService photoService;
 
     @PostCreated
@@ -45,7 +44,6 @@ public class PhotoController {
         photoService.delete(id, username);
     }
 
-    /** Фільтр-ланцюг пускає будь-якого автентифікованого, а ADMIN перевіряє @PreAuthorize у сервісі. */
     @GetMapping("/admin/all")
     public List<PhotoResponse> getAllForAdmin() {
         return photoService.getAllForAdmin();

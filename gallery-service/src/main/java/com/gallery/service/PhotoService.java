@@ -1,6 +1,7 @@
 package com.gallery.service;
 
 import com.gallery.annotation.AuditTrail;
+import com.gallery.common.dto.GalleryEvent;
 import com.gallery.annotation.RateLimited;
 import com.gallery.annotation.Retry;
 import com.gallery.dto.PhotoRequest;
@@ -13,6 +14,7 @@ import com.gallery.repository.PhotoRepository;
 import com.gallery.repository.TagRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.task.TaskRejectedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -27,12 +29,12 @@ import java.util.Set;
 @RequiredArgsConstructor
 @Transactional
 public class PhotoService {
-
     private final PhotoRepository photoRepository;
     private final TagRepository tagRepository;
     private final AlbumService albumService;
     private final PhotoMapper photoMapper;
     private final NotificationService notificationService;
+    private final ApplicationEventPublisher events;
 
     @AuditTrail("photo.create")
     @RateLimited(maxCalls = 5, perSeconds = 60)
@@ -43,10 +45,11 @@ public class PhotoService {
         linkAlbumAndTags(photo, request, owner);
         PhotoResponse response = photoMapper.toResponse(photoRepository.save(photo));
         try {
-            notificationService.notifyPhotoUploaded(owner, response.title()); // асинхронно, не чекаємо
+            notificationService.notifyPhotoUploaded(owner, response.title());
         } catch (TaskRejectedException e) {
             log.warn("Notification skipped, async pool is full");
         }
+        events.publishEvent(GalleryEvent.of(GalleryEvent.PHOTO_CREATED, owner, response.title()));
         return response;
     }
 
@@ -70,10 +73,11 @@ public class PhotoService {
 
     @AuditTrail("photo.delete")
     public void delete(Long id, String owner) {
-        photoRepository.delete(getOwnedEntity(id, owner));
+        Photo photo = getOwnedEntity(id, owner);
+        photoRepository.delete(photo);
+        events.publishEvent(GalleryEvent.of(GalleryEvent.PHOTO_DELETED, owner, photo.getTitle()));
     }
 
-    /** Доступ лише для ADMIN — перевіряється через @PreAuthoriz. */
     @PreAuthorize("hasRole('ADMIN')")
     @Transactional(readOnly = true)
     public List<PhotoResponse> getAllForAdmin() {

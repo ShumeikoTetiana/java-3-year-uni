@@ -17,7 +17,6 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class TagService {
-
     private final TagRepository tagRepository;
     private final TagMapper tagMapper;
 

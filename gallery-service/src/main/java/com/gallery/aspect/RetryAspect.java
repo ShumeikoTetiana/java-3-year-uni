@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 @Component
 @Order(3)
 public class RetryAspect {
-
     private static final Logger log = LoggerFactory.getLogger(RetryAspect.class);
 
     @Around("@annotation(retry)")

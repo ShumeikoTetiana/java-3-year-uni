@@ -21,11 +21,8 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-
 class AspectProxyTest {
-
     public static class DemoService {
-
         private int flakyAttempts;
 
         @AuditTrail("demo.work")

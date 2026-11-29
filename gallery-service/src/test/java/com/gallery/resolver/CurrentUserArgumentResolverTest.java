@@ -16,7 +16,6 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class CurrentUserArgumentResolverTest {
-
     static class Handlers {
         void withAnnotation(@CurrentUser String username) {}
 

@@ -7,7 +7,6 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 public class PhotoAccessValidator implements ConstraintValidator<ValidPhotoAccess, PhotoRequest> {
-
     public static final String TAGS_REQUIRED =
             "A PUBLIC photo must have at least one tag so that it can be found";
     public static final String HTTPS_REQUIRED =

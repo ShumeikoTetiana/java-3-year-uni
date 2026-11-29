@@ -15,7 +15,6 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class RetryAspectTest {
-
     static class Target {
         @Retry(maxAttempts = 3)
         void retried() {

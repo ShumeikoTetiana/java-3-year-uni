@@ -13,14 +13,13 @@ import java.time.LocalDate;
 @DisallowConcurrentExecution
 @RequiredArgsConstructor
 public class StatsReportJob implements Job {
-
     public static final String REPORT_TYPE = "reportType";
 
     private final ReportService reportService;
 
     @Override
     public void execute(JobExecutionContext context) throws JobExecutionException {
-        JobDataMap data = context.getMergedJobDataMap(); // JobDetail + Trigger, тригер важливіший
+        JobDataMap data = context.getMergedJobDataMap();
         String type = data.getString(REPORT_TYPE);
         if (type == null) {
             throw new JobExecutionException("Missing JobDataMap key '" + REPORT_TYPE + "'", false);

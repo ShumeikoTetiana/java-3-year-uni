@@ -12,16 +12,12 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * композитна (meta) анотація.
- */
 @Documented
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @RequestMapping(method = RequestMethod.POST)
 @ResponseStatus(HttpStatus.CREATED)
 public @interface PostCreated {
-
     @AliasFor(annotation = RequestMapping.class, attribute = "path")
     String[] value() default {};
 }

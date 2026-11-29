@@ -14,7 +14,6 @@ import java.util.concurrent.Executor;
 @Configuration
 @EnableAsync
 public class AsyncConfig implements AsyncConfigurer {
-
     @Bean(name = "galleryExecutor")
     public ThreadPoolTaskExecutor galleryExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();

@@ -2,6 +2,7 @@ package com.gallery.service;
 
 import com.gallery.annotation.AuditTrail;
 import com.gallery.annotation.Retry;
+import com.gallery.common.dto.GalleryEvent;
 import com.gallery.dto.AlbumRequest;
 import com.gallery.dto.AlbumResponse;
 import com.gallery.exception.NotFoundException;
@@ -9,6 +10,7 @@ import com.gallery.mapper.AlbumMapper;
 import com.gallery.model.Album;
 import com.gallery.repository.AlbumRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,16 +20,18 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class AlbumService {
-
     private final AlbumRepository albumRepository;
     private final AlbumMapper albumMapper;
+    private final ApplicationEventPublisher events;
 
     @AuditTrail("album.create")
     @Retry(maxAttempts = 3)
     public AlbumResponse create(AlbumRequest request, String owner) {
         Album album = albumMapper.toEntity(request);
         album.setOwner(owner);
-        return albumMapper.toResponse(albumRepository.save(album));
+        AlbumResponse response = albumMapper.toResponse(albumRepository.save(album));
+        events.publishEvent(GalleryEvent.of(GalleryEvent.ALBUM_CREATED, owner, response.name()));
+        return response;
     }
 
     @Transactional(readOnly = true)
@@ -52,7 +56,6 @@ public class AlbumService {
         albumRepository.delete(getOwnedEntity(id, owner));
     }
 
-    /** Повертає альбом, лише якщо він належить користувачу (ізоляція приватного простору). */
     public Album getOwnedEntity(Long id, String owner) {
         return albumRepository.findById(id)
                 .filter(album -> album.getOwner().equals(owner))

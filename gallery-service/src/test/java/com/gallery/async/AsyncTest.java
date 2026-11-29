@@ -34,7 +34,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 class AsyncTest {
-
     static class Probe {
         @Async
         public CompletableFuture<String> threadName() {
@@ -103,7 +102,7 @@ class AsyncTest {
     @Test
     void fireAndForgetReturnsImmediately() {
         long start = System.currentTimeMillis();
-        ctx.getBean(NotificationService.class).notifyPhotoUploaded("alice", "Sunset"); // ~2с у фоні
+        ctx.getBean(NotificationService.class).notifyPhotoUploaded("alice", "Sunset");
         assertTrue(System.currentTimeMillis() - start < 1000, "caller must not wait for e-mail");
     }
 
@@ -117,7 +116,7 @@ class AsyncTest {
         ProcessingReport report = ctx.getBean(PhotoProcessingService.class).process(1L, "alice");
         assertEquals("thumb_1.jpg", report.thumbnail());
         assertEquals("CLEAN", report.scanResult());
-        // 2 операції по ~1с паралельно ≈ 1с, а не 2с
+
         assertTrue(report.tookMs() < 1800, "took " + report.tookMs());
     }
 
@@ -135,7 +134,7 @@ class AsyncTest {
     void fullPoolRejectsTask() {
         try (AnnotationConfigApplicationContext tiny = new AnnotationConfigApplicationContext(TinyConfig.class)) {
             Probe probe = tiny.getBean(Probe.class);
-            probe.slow(); // займає єдиний потік, черги немає
+            probe.slow();
             assertThrows(TaskRejectedException.class, probe::slow);
         }
     }

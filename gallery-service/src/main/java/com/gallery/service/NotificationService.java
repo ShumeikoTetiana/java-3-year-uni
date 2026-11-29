@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 public class NotificationService {
-
     @Async
     public void notifyPhotoUploaded(String owner, String title) {
         log.info("[{}] Sending e-mail to {} about '{}'...", Thread.currentThread().getName(), owner, title);

@@ -9,7 +9,6 @@ import java.util.concurrent.CompletableFuture;
 @Slf4j
 @Service
 public class MediaService {
-
     @Async
     public CompletableFuture<String> generateThumbnail(Long photoId) {
         log.info("[{}] Generating thumbnail for photo {}", Thread.currentThread().getName(), photoId);

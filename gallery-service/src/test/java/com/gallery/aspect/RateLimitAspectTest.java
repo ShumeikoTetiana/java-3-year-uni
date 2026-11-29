@@ -23,7 +23,6 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class RateLimitAspectTest {
-
     static class MutableClock extends Clock {
         private Instant now = Instant.parse("2026-01-01T10:00:00Z");
 
@@ -132,6 +131,7 @@ class RateLimitAspectTest {
         aspect.limit(joinPoint, annotation);
         aspect.limit(joinPoint, annotation);
         loginAs("bob");
+
         aspect.limit(joinPoint, annotation);
 
         verify(joinPoint, times(3)).proceed();

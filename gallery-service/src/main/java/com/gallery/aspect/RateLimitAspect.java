@@ -15,14 +15,10 @@ import java.util.Deque;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Для кожної пари «користувач + метод» зберігаємо час останніх викликів.
- */
 @Aspect
 @Component
 @Order(2)
 public class RateLimitAspect {
-
     private final Clock clock;
     private final Map<String, Deque<Instant>> calls = new ConcurrentHashMap<>();
 
@@ -42,7 +38,6 @@ public class RateLimitAspect {
 
         Deque<Instant> window = calls.computeIfAbsent(key, k -> new ArrayDeque<>());
         synchronized (window) {
-            // викидаємо виклики, які вже вийшли за межі вікна
             while (!window.isEmpty() && !window.peekFirst().isAfter(windowStart)) {
                 window.pollFirst();
             }
