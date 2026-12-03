@@ -10,7 +10,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 @Aspect
-@Component
+@Component("galleryRetryAspect")
 @Order(3)
 public class RetryAspect {
     private static final Logger log = LoggerFactory.getLogger(RetryAspect.class);

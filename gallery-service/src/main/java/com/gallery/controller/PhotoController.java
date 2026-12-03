@@ -4,6 +4,7 @@ import com.gallery.annotation.CurrentUser;
 import com.gallery.annotation.PostCreated;
 import com.gallery.dto.PhotoRequest;
 import com.gallery.dto.PhotoResponse;
+import com.gallery.service.IdempotencyService;
 import com.gallery.service.PhotoService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,10 +18,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class PhotoController {
     private final PhotoService photoService;
+    private final IdempotencyService idempotencyService;
 
     @PostCreated
-    public PhotoResponse create(@Valid @RequestBody PhotoRequest request, @CurrentUser String username) {
-        return photoService.create(request, username);
+    public PhotoResponse create(@Valid @RequestBody PhotoRequest request, @CurrentUser String username,
+                                @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
+        if (idempotencyKey == null || idempotencyKey.isBlank()) {
+            return photoService.create(request, username);
+        }
+        return idempotencyService.execute(username, idempotencyKey, PhotoResponse.class,
+                () -> photoService.create(request, username));
     }
 
     @GetMapping

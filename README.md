@@ -140,3 +140,8 @@ Docker (з кореня): `docker build -f gallery-service/Dockerfile -t gallery
 - Адреси й тайм-аути в `application.yml`; `REPORT_HTTP_URL`, `REPORT_GRPC_TARGET` перевизначають адреси.
 - `NotFoundException` → 404, `ServiceUnavailableException` → 503 (`GlobalExceptionHandler`).
 - Ендпоінти A: `GET /api/stats/report?date=YYYY-MM-DD`, `/api/stats/activity/count`, `/api/stats/activity`.
+
+## ЛР10 — Resilience
+- `gallery-service`: `stats/ResilientStatsSource` (`@Primary`, декоратор над адаптером ЛР9) з `@Retry` і `@CircuitBreaker` (Resilience4j); контролери й сервіси його не знають. Retry — лише `ServiceUnavailableException`; `NotFoundException` не є збоєм. Брейкер відкритий → fallback кидає `CircuitOpenException` → HTTP 503. Усі числа — `resilience4j.*` в `application.yml`; кожна спроба retry і кожен перехід стану брейкера логуються (`config/ResilienceLoggingConfig`).
+- Idempotency-Key: `POST /api/photos` з заголовком `Idempotency-Key`; відповідь зберігається в `idempotency_keys` (унікально за користувач + ключ), повтор повертає збережену відповідь без створення; помилки не зберігаються; без заголовка — як раніше (`IdempotencyService`).
+- ShedLock: `report-service`, `job/ActivitySummaryTask` (`@Scheduled` + `@SchedulerLock`), блокування в таблиці `shedlock` (`JdbcTemplateLockProvider`); параметри — `gallery.scheduler.*`.

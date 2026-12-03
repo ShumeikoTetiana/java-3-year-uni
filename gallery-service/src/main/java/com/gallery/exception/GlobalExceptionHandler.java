@@ -25,6 +25,12 @@ public class GlobalExceptionHandler {
         return Map.of("error", e.getMessage());
     }
 
+    @ExceptionHandler(CircuitOpenException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public Map<String, String> circuitOpen(CircuitOpenException e) {
+        return Map.of("error", e.getMessage());
+    }
+
     @ExceptionHandler(TaskRejectedException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public Map<String, String> busy(TaskRejectedException e) {

@@ -35,3 +35,7 @@ gallery:
     server:
       enabled: false
       port: 9090
+  scheduler:
+    summary-interval-ms: 5000
+    lock-at-most-for: PT1M
+    lock-at-least-for: PT4S

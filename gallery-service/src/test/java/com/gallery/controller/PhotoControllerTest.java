@@ -5,6 +5,7 @@ import com.gallery.dto.PhotoResponse;
 import com.gallery.exception.GlobalExceptionHandler;
 import com.gallery.model.AccessLevel;
 import com.gallery.resolver.CurrentUserArgumentResolver;
+import com.gallery.service.IdempotencyService;
 import com.gallery.service.PhotoService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,12 +34,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class PhotoControllerTest {
     @Mock
     private PhotoService photoService;
+    @Mock
+    private IdempotencyService idempotencyService;
 
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(new PhotoController(photoService))
+        mockMvc = MockMvcBuilders.standaloneSetup(new PhotoController(photoService, idempotencyService))
                 .setCustomArgumentResolvers(new CurrentUserArgumentResolver())
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();

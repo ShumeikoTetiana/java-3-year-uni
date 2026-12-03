@@ -5,3 +5,6 @@ databaseChangeLog:
   - include:
       file: /changes/003-activity.yaml
       relativeToChangelogFile: true
+  - include:
+      file: /changes/004-shedlock.yaml
+      relativeToChangelogFile: true
