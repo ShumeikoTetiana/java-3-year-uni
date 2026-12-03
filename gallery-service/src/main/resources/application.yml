@@ -6,6 +6,11 @@ spring:
     url: jdbc:postgresql://localhost:5432/gallery
     username: postgres
     password: 12345
+  batch:
+    job:
+      enabled: false
+    jdbc:
+      initialize-schema: never
   jpa:
     hibernate:
       ddl-auto: none
@@ -39,6 +44,10 @@ logging:
     org:
       liquibase: DEBUG
 gallery:
+  import:
+    dir: ${IMPORT_DIR:./import}
+    chunk-size: 50
+    skip-limit: 5
   stats:
     client: http
     http:

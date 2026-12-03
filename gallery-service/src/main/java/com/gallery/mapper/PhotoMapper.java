@@ -17,6 +17,9 @@ public interface PhotoMapper {
     @Mapping(target = "album", ignore = true)
     @Mapping(target = "tags", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
     Photo toEntity(PhotoRequest request);
 
     @Mapping(target = "id", ignore = true)
@@ -24,5 +27,8 @@ public interface PhotoMapper {
     @Mapping(target = "album", ignore = true)
     @Mapping(target = "tags", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "createdBy", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "updatedBy", ignore = true)
     void update(PhotoRequest request, @MappingTarget Photo photo);
 }

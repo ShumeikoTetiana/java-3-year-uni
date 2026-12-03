@@ -5,3 +5,9 @@ databaseChangeLog:
   - include:
       file: /changes/002-idempotency.yaml
       relativeToChangelogFile: true
+  - include:
+      file: /changes/003-audit.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: /changes/004-batch-schema.yaml
+      relativeToChangelogFile: true

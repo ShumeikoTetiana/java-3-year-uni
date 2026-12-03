@@ -145,3 +145,10 @@ Docker (з кореня): `docker build -f gallery-service/Dockerfile -t gallery
 - `gallery-service`: `stats/ResilientStatsSource` (`@Primary`, декоратор над адаптером ЛР9) з `@Retry` і `@CircuitBreaker` (Resilience4j); контролери й сервіси його не знають. Retry — лише `ServiceUnavailableException`; `NotFoundException` не є збоєм. Брейкер відкритий → fallback кидає `CircuitOpenException` → HTTP 503. Усі числа — `resilience4j.*` в `application.yml`; кожна спроба retry і кожен перехід стану брейкера логуються (`config/ResilienceLoggingConfig`).
 - Idempotency-Key: `POST /api/photos` з заголовком `Idempotency-Key`; відповідь зберігається в `idempotency_keys` (унікально за користувач + ключ), повтор повертає збережену відповідь без створення; помилки не зберігаються; без заголовка — як раніше (`IdempotencyService`).
 - ShedLock: `report-service`, `job/ActivitySummaryTask` (`@Scheduled` + `@SchedulerLock`), блокування в таблиці `shedlock` (`JdbcTemplateLockProvider`); параметри — `gallery.scheduler.*`.
+
+## ЛР11 — Auditing
+- Audit fields: `model/Auditable` (`createdAt/By`, `updatedAt/By`) для `Album`, `Photo`, `Tag`; користувач — `config/SecurityAuditorAware` (з `SecurityContext`, немає користувача → `system`).
+- History: Hibernate Envers (`@Audited`, `model/AuditRevision` з автором і часом ревізії); `@NotAudited` на `updatedAt` — час зміни вже є в ревізії. `GET /api/history/{albums|photos|tags}/{id}` — тільки ADMIN.
+- Імпорт CSV: Spring Batch (`batch/*`), job `albumImport` (`name,description,owner`), chunk і ліміт skip — `gallery.import.*`; файли беруться з `gallery.import.dir` (`./import`), ім'я файлу валідується (path traversal). Імпорт виконується від імені `csv-import`.
+  - `POST /api/import/albums?file=albums.csv[&force=true]` → 202 `{executionId}`; повторний імпорт того самого файлу → 409; `GET /api/import/{executionId}` → статус і лічильники read/write/filter/skip. Обидва ендпоінти — ADMIN.
+- Схема таблиць (audit, Envers, Spring Batch) — Liquibase `003-audit.yaml`, `004-batch-schema.yaml`; `spring.batch.jdbc.initialize-schema=never`.

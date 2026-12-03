@@ -1,0 +1,82 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-audit-columns
+      author: gallery
+      changes:
+        - addColumn:
+            tableName: albums
+            columns:
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_at, type: TIMESTAMP}
+              - column: {name: updated_by, type: VARCHAR(255)}
+        - addColumn:
+            tableName: photos
+            columns:
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_at, type: TIMESTAMP}
+              - column: {name: updated_by, type: VARCHAR(255)}
+        - addColumn:
+            tableName: tags
+            columns:
+              - column: {name: created_at, type: TIMESTAMP, defaultValueComputed: now(), constraints: {nullable: false}}
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_at, type: TIMESTAMP}
+              - column: {name: updated_by, type: VARCHAR(255)}
+  - changeSet:
+      id: 006-envers-tables
+      author: gallery
+      changes:
+        - createTable:
+            tableName: revinfo
+            columns:
+              - column: {name: rev, type: BIGINT, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: revtstmp, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: username, type: VARCHAR(255)}
+        - createTable:
+            tableName: albums_aud
+            columns:
+              - column: {name: id, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: rev, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: revtype, type: SMALLINT}
+              - column: {name: name, type: VARCHAR(255)}
+              - column: {name: description, type: VARCHAR(1000)}
+              - column: {name: owner, type: VARCHAR(255)}
+              - column: {name: created_at, type: TIMESTAMP}
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_by, type: VARCHAR(255)}
+        - addPrimaryKey: {tableName: albums_aud, columnNames: "id, rev", constraintName: pk_albums_aud}
+        - createTable:
+            tableName: photos_aud
+            columns:
+              - column: {name: id, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: rev, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: revtype, type: SMALLINT}
+              - column: {name: title, type: VARCHAR(255)}
+              - column: {name: url, type: VARCHAR(1000)}
+              - column: {name: description, type: VARCHAR(1000)}
+              - column: {name: access_level, type: VARCHAR(20)}
+              - column: {name: owner, type: VARCHAR(255)}
+              - column: {name: album_id, type: BIGINT}
+              - column: {name: created_at, type: TIMESTAMP}
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_by, type: VARCHAR(255)}
+        - addPrimaryKey: {tableName: photos_aud, columnNames: "id, rev", constraintName: pk_photos_aud}
+        - createTable:
+            tableName: tags_aud
+            columns:
+              - column: {name: id, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: rev, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: revtype, type: SMALLINT}
+              - column: {name: name, type: VARCHAR(100)}
+              - column: {name: created_at, type: TIMESTAMP}
+              - column: {name: created_by, type: VARCHAR(255)}
+              - column: {name: updated_by, type: VARCHAR(255)}
+        - addPrimaryKey: {tableName: tags_aud, columnNames: "id, rev", constraintName: pk_tags_aud}
+        - createTable:
+            tableName: photo_tags_aud
+            columns:
+              - column: {name: rev, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: revtype, type: SMALLINT}
+              - column: {name: photo_id, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: tag_id, type: BIGINT, constraints: {nullable: false}}
+        - addPrimaryKey: {tableName: photo_tags_aud, columnNames: "rev, photo_id, tag_id", constraintName: pk_photo_tags_aud}

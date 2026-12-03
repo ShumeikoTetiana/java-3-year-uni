@@ -3,14 +3,14 @@ package com.gallery.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.time.LocalDateTime;
+import org.hibernate.envers.Audited;
 
 @Entity
+@Audited
 @Table(name = "albums")
 @Getter
 @Setter
-public class Album {
+public class Album extends Auditable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,7 +22,4 @@ public class Album {
 
     @Column(nullable = false)
     private String owner;
-
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
 }
