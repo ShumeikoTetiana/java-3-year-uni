@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package gallery.stats;
+
+option java_multiple_files = true;
+option java_package = "com.gallery.contracts.stats";
+option java_outer_classname = "StatsProto";
+
+service StatsService {
+  rpc GetReport (GetReportRequest) returns (ReportReply);
+  rpc CountActivity (CountActivityRequest) returns (CountActivityReply);
+  rpc ListActivity (ListActivityRequest) returns (ListActivityReply);
+}
+
+message GetReportRequest {
+  string date = 1;
+  string type = 2;
+}
+
+message ReportReply {
+  string date = 1;
+  string type = 2;
+  int64 photo_count = 3;
+  int64 album_count = 4;
+  int64 tag_count = 5;
+}
+
+message CountActivityRequest {
+  string owner = 1;
+}
+
+message CountActivityReply {
+  int64 count = 1;
+}
+
+message ListActivityRequest {
+  string owner = 1;
+  int32 limit = 2;
+}
+
+message ActivityItem {
+  string event_id = 1;
+  string type = 2;
+  string owner = 3;
+  string subject = 4;
+  string occurred_at = 5;
+}
+
+message ListActivityReply {
+  repeated ActivityItem items = 1;
+}

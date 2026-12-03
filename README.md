@@ -132,3 +132,11 @@ Docker (з кореня): `docker build -f gallery-service/Dockerfile -t gallery
 - `report-service` (consumer) читає чергу `report.gallery-events`, зберігає подію в `activity_events` (ідемпотентно за `eventId`), список: `GET http://localhost:8081/api/activity`.
 - Адреса брокера: `RABBITMQ_HOST` (за замовчуванням `localhost`, у compose — `rabbitmq`).
 - Черга durable і оголошена в обох сервісах, тому події не губляться, поки consumer зупинений.
+
+## ЛР9 — Interservice communication
+- `common/src/main/proto/stats.proto` — gRPC-контракт (Java-класи генеруються при збірці в `target`).
+- `report-service` (B) віддає дані через REST (`/api/reports/{date}/{type}`, `/api/activity/count`, `/api/activity/latest`) і gRPC (`StatsService`, порт 9090, вимкнено за замовчуванням: `gallery.grpc.server.enabled=true`). Відсутній звіт — HTTP 404 / gRPC `NOT_FOUND`.
+- `gallery-service` (A): порти `ReportLookup`, `ActivityLookup`; адаптери `HttpStatsAdapter` (`@HttpExchange`) і `GrpcStatsAdapter`; вибір через `gallery.stats.client=http|grpc` (невідоме значення — помилка старту).
+- Адреси й тайм-аути в `application.yml`; `REPORT_HTTP_URL`, `REPORT_GRPC_TARGET` перевизначають адреси.
+- `NotFoundException` → 404, `ServiceUnavailableException` → 503 (`GlobalExceptionHandler`).
+- Ендпоінти A: `GET /api/stats/report?date=YYYY-MM-DD`, `/api/stats/activity/count`, `/api/stats/activity`.

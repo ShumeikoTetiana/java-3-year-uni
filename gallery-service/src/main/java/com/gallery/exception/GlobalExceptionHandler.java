@@ -19,6 +19,12 @@ public class GlobalExceptionHandler {
         return Map.of("error", e.getMessage());
     }
 
+    @ExceptionHandler(ServiceUnavailableException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public Map<String, String> serviceUnavailable(ServiceUnavailableException e) {
+        return Map.of("error", e.getMessage());
+    }
+
     @ExceptionHandler(TaskRejectedException.class)
     @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
     public Map<String, String> busy(TaskRejectedException e) {

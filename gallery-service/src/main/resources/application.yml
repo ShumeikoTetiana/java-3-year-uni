@@ -38,3 +38,13 @@ logging:
   level:
     org:
       liquibase: DEBUG
+gallery:
+  stats:
+    client: http
+    http:
+      base-url: ${REPORT_HTTP_URL:http://localhost:8081}
+      connect-timeout-ms: 1000
+      read-timeout-ms: 2000
+    grpc:
+      target: ${REPORT_GRPC_TARGET:localhost:9090}
+      deadline-ms: 2000

@@ -30,3 +30,8 @@ spring:
       initialize-schema: never
     properties:
       org.quartz.jobStore.driverDelegateClass: org.quartz.impl.jdbcjobstore.PostgreSQLDelegate
+gallery:
+  grpc:
+    server:
+      enabled: false
+      port: 9090
