@@ -25,6 +25,7 @@
         <java.version>21</java.version>
         <grpc.version>1.68.2</grpc.version>
         <resilience4j.version>2.4.0</resilience4j.version>
+        <openhtmltopdf.version>1.2.2</openhtmltopdf.version>
         <shedlock.version>7.10.1</shedlock.version>
         <protobuf.version>3.25.5</protobuf.version>
         <maven.compiler.source>21</maven.compiler.source>

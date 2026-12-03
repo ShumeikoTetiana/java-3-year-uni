@@ -25,6 +25,18 @@ public class GlobalExceptionHandler {
         return Map.of("error", e.getMessage());
     }
 
+    @ExceptionHandler(ReportTooLargeException.class)
+    @ResponseStatus(HttpStatus.CONTENT_TOO_LARGE)
+    public Map<String, String> reportTooLarge(ReportTooLargeException e) {
+        return Map.of("error", e.getMessage());
+    }
+
+    @ExceptionHandler(ReportGenerationException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Map<String, String> reportFailed(ReportGenerationException e) {
+        return Map.of("error", "Не вдалося сформувати документ");
+    }
+
     @ExceptionHandler(ConflictException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> conflict(ConflictException e) {

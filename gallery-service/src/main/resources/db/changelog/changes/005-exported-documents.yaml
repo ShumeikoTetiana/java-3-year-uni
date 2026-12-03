@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-create-exported-documents
+      author: gallery
+      changes:
+        - createTable:
+            tableName: exported_documents
+            columns:
+              - column: {name: id, type: BIGINT, autoIncrement: true, constraints: {primaryKey: true, nullable: false}}
+              - column: {name: owner, type: VARCHAR(255), constraints: {nullable: false}}
+              - column: {name: idem_key, type: VARCHAR(255), constraints: {nullable: false}}
+              - column: {name: album_id, type: BIGINT, constraints: {nullable: false}}
+              - column: {name: content, type: BYTEA, constraints: {nullable: false}}
+              - column: {name: created_at, type: TIMESTAMP, defaultValueComputed: now(), constraints: {nullable: false}}
+        - addUniqueConstraint:
+            tableName: exported_documents
+            columnNames: owner, idem_key
+            constraintName: uq_exported_owner_key

@@ -44,6 +44,9 @@ logging:
     org:
       liquibase: DEBUG
 gallery:
+  report:
+    zone: Europe/Kyiv
+    max-rows: ${REPORT_MAX_ROWS:1000}
   import:
     dir: ${IMPORT_DIR:./import}
     chunk-size: 50

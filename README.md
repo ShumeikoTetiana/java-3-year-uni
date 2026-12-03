@@ -152,3 +152,10 @@ Docker (з кореня): `docker build -f gallery-service/Dockerfile -t gallery
 - Імпорт CSV: Spring Batch (`batch/*`), job `albumImport` (`name,description,owner`), chunk і ліміт skip — `gallery.import.*`; файли беруться з `gallery.import.dir` (`./import`), ім'я файлу валідується (path traversal). Імпорт виконується від імені `csv-import`.
   - `POST /api/import/albums?file=albums.csv[&force=true]` → 202 `{executionId}`; повторний імпорт того самого файлу → 409; `GET /api/import/{executionId}` → статус і лічильники read/write/filter/skip. Обидва ендпоінти — ADMIN.
 - Схема таблиць (audit, Envers, Spring Batch) — Liquibase `003-audit.yaml`, `004-batch-schema.yaml`; `spring.batch.jdbc.initialize-schema=never`.
+
+## ЛР12 — Reporting
+- Шаблони FreeMarker: `templates/pdf/*.ftlh` (стилі — `styles.ftlh`, підключається через `#include`); PDF — openhtmltopdf (`pdf/PdfRenderer`), шрифт DejaVu Sans вбудовано, наявність перевіряється при старті. Дані для друку — окремі класи (`AlbumCardData`, `PhotosReportData`, `AlbumCertificateData`), дати й підсумки рахуються в Java (`pdf/PdfDocumentService`, зона `gallery.report.zone`).
+- `GET /api/albums/{id}/pdf` — картка альбому (власник).
+- `GET /api/reports/photos.pdf` — адмін-звіт (ADMIN): номери сторінок, заголовок таблиці на кожній сторінці; понад `gallery.report.max-rows` → 413.
+- Помилка шаблону або рендерингу → 500 з повідомленням, а не файл.
+- `POST /api/albums/{id}/certificate` з `Idempotency-Key` — довідка зберігається в `exported_documents` (користувач + ключ); повтор, зокрема після перезапуску, повертає збережений PDF (`X-Idempotent-Replay: true`).
